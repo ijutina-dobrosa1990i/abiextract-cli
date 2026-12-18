@@ -71,6 +71,10 @@ class ExtractTest(TempAbiMixin):
         self.assertEqual(len(rows), 1)
         self.assertEqual(len(rows[0]["topic"]), 66)
 
+    def test_duplicate_signatures_collapse(self):
+        rows = extract(SAMPLE + [SAMPLE[1]])
+        self.assertEqual([row["name"] for row in rows].count("balanceOf"), 1)
+
     def test_loads_artifact_wrapper(self):
         path = self.write_abi({"abi": SAMPLE, "bytecode": "0x"})
         self.assertEqual(len(load_abi(path)), 4)
